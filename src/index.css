@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+/* Layout: 12-Spalten-Raster, max. 1120px, 4px-Abstandsraster; Sidebar ab lg, Tab-Leiste unten auf dem Handy */
+:root {
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --surface-2: #eaeff8;
+  --line: #d9e0ec;
+  --ink: #141c2e;
+  --muted: #5a6680;
+  --cobalt: #1d4ea8;
+  --cobalt-soft: #e3ebfa;
+  --on-cobalt: #ffffff;
+  --saffron: #f0a92a;
+  --saffron-soft: #fdf1d9;
+  --ok: #1c8a5a;
+  --ok-soft: #e1f4ea;
+  --bad: #c2412d;
+  --bad-soft: #fbe6e2;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1320;
+    --surface: #151d2e;
+    --surface-2: #1c2639;
+    --line: #2a3650;
+    --ink: #e8edf7;
+    --muted: #9aa6bf;
+    --cobalt: #7ea6f2;
+    --cobalt-soft: #1c2c4d;
+    --on-cobalt: #0d1320;
+    --saffron: #f5b94a;
+    --saffron-soft: #3a2d12;
+    --ok: #5cc895;
+    --ok-soft: #12301f;
+    --bad: #f08a77;
+    --bad-soft: #3b1913;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1320;
+  --surface: #151d2e;
+  --surface-2: #1c2639;
+  --line: #2a3650;
+  --ink: #e8edf7;
+  --muted: #9aa6bf;
+  --cobalt: #7ea6f2;
+  --cobalt-soft: #1c2c4d;
+  --on-cobalt: #0d1320;
+  --saffron: #f5b94a;
+  --saffron-soft: #3a2d12;
+  --ok: #5cc895;
+  --ok-soft: #12301f;
+  --bad: #f08a77;
+  --bad-soft: #3b1913;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-cobalt: var(--cobalt);
+  --color-cobalt-soft: var(--cobalt-soft);
+  --color-on-cobalt: var(--on-cobalt);
+  --color-saffron: var(--saffron);
+  --color-saffron-soft: var(--saffron-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+}
+
+html, body { height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 50;
+  background: var(--surface);
+}
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; letter-spacing: -0.01em; }
+.gutter {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.eyebrow { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; color: var(--muted); }
+.tnum { font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; border-radius: 6px; }
+
+.flip { perspective: 1200px; }
+.flip-inner { transition: transform 420ms cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d; }
+.flip-inner.is-flipped { transform: rotateY(180deg); }
+.flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip-back { transform: rotateY(180deg); }
+@media (prefers-reduced-motion: reduce) {
+  .flip-inner { transition: none; }
+}
+
+/* iPhone: nie seitlich scrollen. Eingabefelder mit 16px, sonst zoomt Safari beim Antippen hinein */
+html, body { overflow-x: clip; max-width: 100%; }
+@supports not (overflow: clip) { html, body { overflow-x: hidden; } }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (max-width: 1023px) {
+  input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px !important; }
+}
+input, select, textarea { min-width: 0; max-width: 100%; }
+input[type="date"] {
+  -webkit-appearance: none; appearance: none;
+  display: block; min-width: 0; width: 100%;
+  text-align: left; line-height: 2.5rem;
+}
+input[type="date"]::-webkit-date-and-time-value { text-align: left; margin: 0; }
+img, svg { max-width: 100%; }

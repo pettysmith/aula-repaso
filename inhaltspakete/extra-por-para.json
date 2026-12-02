@@ -1,0 +1,145 @@
+{
+  "format": "aula-repaso-pack",
+  "version": 1,
+  "id": "extra-por-para",
+  "title": "Extra: por y para",
+  "description": "Zusatzkapitel zu por und para mit Regeln, Mustersätzen, Übungen und Vokabeln.",
+  "level": "A2+",
+  "units": [
+    {
+      "n": 11,
+      "title": "Extra: por y para",
+      "themeDe": "por und para sicher unterscheiden",
+      "themeEs": "Distinguir por y para",
+      "grammar": ["para", "por", "¿por o para?"],
+      "vocabSummary": "Ausdrücke mit por und para",
+      "topics": [
+        {
+          "id": "para",
+          "title": { "es": "Para", "de": "para: Ziel, Zweck, Empfänger" },
+          "rule": {
+            "es": "Para mira hacia delante, hacia un objetivo. Lo usamos para la finalidad (para + infinitivo: Estudio para aprobar), el destinatario (Este regalo es para ti), la dirección o el destino (Salgo para Madrid), un plazo (Los deberes son para el lunes) y la opinión (Para mí, es fácil).",
+            "de": "para zeigt nach vorne, auf ein Ziel. Du brauchst es für den Zweck (para + Infinitiv = um … zu: Estudio para aprobar – Ich lerne, um zu bestehen), den Empfänger (Este regalo es para ti – Das Geschenk ist für dich), die Richtung oder das Reiseziel (Salgo para Madrid – Ich fahre nach Madrid los), eine Frist (Los deberes son para el lunes – Die Hausaufgaben sind bis Montag) und die Meinung (Para mí, es fácil – Für mich ist es leicht)."
+          },
+          "table": {
+            "head": { "de": ["Gebrauch", "Deutsch", "Beispiel"], "es": ["Uso", "Alemán", "Ejemplo"] },
+            "rows": [
+              ["Zweck + Infinitiv", "um … zu", "Ahorro para comprar una bici."],
+              ["Empfänger", "für (jemanden)", "Las flores son para mi madre."],
+              ["Richtung, Ziel", "nach, Richtung", "El tren sale para Sevilla a las ocho."],
+              ["Frist", "bis, für (Termin)", "Necesito el informe para el viernes."],
+              ["Meinung", "für mich, meiner Meinung nach", "Para mí, el español es bonito."]
+            ]
+          },
+          "examples": [
+            { "es": "Estudio español para hablar con mis vecinos.", "de": "Ich lerne Spanisch, um mit meinen Nachbarn zu sprechen." },
+            { "es": "Este café es para ti.", "de": "Dieser Kaffee ist für dich." },
+            { "es": "¿Para cuándo necesitas el libro?", "de": "Bis wann brauchst du das Buch?" },
+            { "es": "Para mí, lo más difícil es la gramática.", "de": "Für mich ist die Grammatik das Schwierigste." }
+          ],
+          "trap": {
+            "de": "„um … zu“ ist immer para + Infinitiv: „Voy al mercado para comprar fruta“, nicht „por comprar“.",
+            "es": "La finalidad es siempre para + infinitivo: «Voy al mercado para comprar fruta»."
+          },
+          "exercises": [
+            { "prompt": "Trabajo ___ ganar dinero.", "de": "Ich arbeite, um Geld zu verdienen.", "options": ["para", "por"], "answer": 0, "why": { "de": "Zweck (um … zu) → para.", "es": "Finalidad → para." } },
+            { "prompt": "Este paquete es ___ tu hermano.", "de": "Dieses Paket ist für deinen Bruder.", "options": ["por", "para"], "answer": 1, "why": { "de": "Empfänger → para.", "es": "Destinatario → para." } },
+            { "prompt": "Tenemos que terminar el proyecto ___ el martes.", "de": "Wir müssen das Projekt bis Dienstag fertig machen.", "options": ["para", "por"], "answer": 0, "why": { "de": "Frist → para.", "es": "Plazo → para." } },
+            { "prompt": "___ mí, la mejor estación es la primavera.", "de": "Für mich ist der Frühling die schönste Jahreszeit.", "options": ["Por", "Para"], "answer": 1, "why": { "de": "Meinung → para mí.", "es": "Opinión → para mí." } }
+          ]
+        },
+        {
+          "id": "por",
+          "title": { "es": "Por", "de": "por: Grund, Weg, Zeit, Mittel" },
+          "rule": {
+            "es": "Por mira hacia atrás, hacia la causa, o describe un recorrido. Lo usamos para la causa (Lo hago por ti, gracias por la ayuda), el lugar por donde pasamos (Paseo por el parque), una parte del día (por la mañana), el medio (por teléfono, por correo), el precio o el cambio (Lo compré por diez euros) y la frecuencia (dos veces por semana).",
+            "de": "por zeigt zurück auf den Grund oder beschreibt einen Weg. Du brauchst es für den Grund (Lo hago por ti – Ich mache es deinetwegen; gracias por la ayuda – danke für die Hilfe), den Ort, durch den man geht (Paseo por el parque – Ich spaziere durch den Park), die Tageszeit (por la mañana – morgens), das Mittel (por teléfono – am Telefon, per Telefon), den Preis oder Tausch (Lo compré por diez euros – Ich habe es für zehn Euro gekauft) und die Häufigkeit (dos veces por semana – zweimal pro Woche)."
+          },
+          "table": {
+            "head": { "de": ["Gebrauch", "Deutsch", "Beispiel"], "es": ["Uso", "Alemán", "Ejemplo"] },
+            "rows": [
+              ["Grund", "wegen, aus", "No salimos por la lluvia."],
+              ["Dank", "danke für", "Gracias por tu mensaje."],
+              ["Weg, Ort", "durch, über, entlang", "Caminamos por la playa."],
+              ["Tageszeit", "morgens, nachmittags, abends", "Por la tarde voy al gimnasio."],
+              ["Mittel", "per, am (Telefon)", "Te lo mando por correo."],
+              ["Preis, Tausch", "für (Geld)", "Vendí el sofá por cien euros."],
+              ["Häufigkeit", "pro", "Voy a clase tres veces por semana."]
+            ]
+          },
+          "examples": [
+            { "es": "Gracias por todo.", "de": "Danke für alles." },
+            { "es": "Por la noche leo un poco en español.", "de": "Abends lese ich ein bisschen auf Spanisch." },
+            { "es": "Hablamos por teléfono el domingo.", "de": "Wir telefonieren am Sonntag." },
+            { "es": "El tren pasa por Zaragoza.", "de": "Der Zug fährt über Zaragoza." }
+          ],
+          "trap": {
+            "de": "„danke für“ ist immer gracias por: „Gracias por la invitación“, nicht „gracias para“.",
+            "es": "Siempre «gracias por»: «Gracias por la invitación»."
+          },
+          "exercises": [
+            { "prompt": "Gracias ___ tu ayuda.", "de": "Danke für deine Hilfe.", "options": ["para", "por"], "answer": 1, "why": { "de": "danke für → gracias por.", "es": "Agradecer → por." } },
+            { "prompt": "Me gusta pasear ___ el centro.", "de": "Ich gehe gern durch das Zentrum spazieren.", "options": ["por", "para"], "answer": 0, "why": { "de": "durch einen Ort → por.", "es": "Recorrido → por." } },
+            { "prompt": "Hago deporte tres veces ___ semana.", "de": "Ich mache dreimal pro Woche Sport.", "options": ["por", "para"], "answer": 0, "why": { "de": "pro → por.", "es": "Frecuencia → por." } },
+            { "prompt": "Compré estas gafas ___ cuarenta euros.", "de": "Ich habe diese Brille für vierzig Euro gekauft.", "options": ["para", "por"], "answer": 1, "why": { "de": "Preis → por.", "es": "Precio → por." } },
+            { "prompt": "El vuelo se canceló ___ la niebla.", "de": "Der Flug wurde wegen des Nebels gestrichen.", "options": ["por", "para"], "answer": 0, "why": { "de": "Grund (wegen) → por.", "es": "Causa → por." } }
+          ]
+        },
+        {
+          "id": "por-o-para",
+          "title": { "es": "¿Por o para?", "de": "por oder para?" },
+          "rule": {
+            "es": "Pregunta útil: ¿miro hacia un objetivo (para) o hacia la causa o el camino (por)? Para responde a «¿para qué?» y «¿para quién?»; por responde a «¿por qué?», «¿por dónde?» y «¿cómo?».",
+            "de": "Hilfsfrage: Schaue ich auf ein Ziel (para) oder auf den Grund bzw. den Weg (por)? para antwortet auf „wozu?“ und „für wen?“, por auf „warum?“, „wo entlang?“ und „wie, womit?“."
+          },
+          "table": {
+            "head": { "de": ["Frage", "Wort", "Beispiel"], "es": ["Pregunta", "Palabra", "Ejemplo"] },
+            "rows": [
+              ["Wozu? (¿Para qué?)", "para", "Lo uso para cocinar."],
+              ["Für wen? (¿Para quién?)", "para", "Es para mi jefa."],
+              ["Warum? (¿Por qué?)", "por", "Llego tarde por el tráfico."],
+              ["Wo entlang? (¿Por dónde?)", "por", "Entramos por la puerta de atrás."],
+              ["Wie, womit?", "por", "Lo pagué por internet."]
+            ]
+          },
+          "examples": [
+            { "es": "Trabajo para una empresa alemana, pero por la crisis tengo menos trabajo.", "de": "Ich arbeite für eine deutsche Firma, aber wegen der Krise habe ich weniger Arbeit." },
+            { "es": "Salgo para la estación; voy por el parque.", "de": "Ich mache mich auf zum Bahnhof; ich gehe durch den Park." },
+            { "es": "Lo hago por ti y para ti.", "de": "Ich mache es deinetwegen und für dich." }
+          ],
+          "trap": {
+            "de": "„für“ ist nicht automatisch para: „danke für“ = gracias por, „für 10 Euro“ = por 10 euros.",
+            "es": "«Für» no siempre es para: gracias por, por 10 euros."
+          },
+          "exercises": [
+            { "prompt": "Necesito gafas ___ leer.", "de": "Ich brauche eine Brille zum Lesen.", "options": ["por", "para"], "answer": 1, "why": { "de": "Wozu? → para.", "es": "¿Para qué? → para." } },
+            { "prompt": "No pude dormir ___ el ruido.", "de": "Wegen des Lärms konnte ich nicht schlafen.", "options": ["por", "para"], "answer": 0, "why": { "de": "Warum? → por.", "es": "¿Por qué? → por." } },
+            { "prompt": "Mañana salimos ___ Barcelona.", "de": "Morgen fahren wir nach Barcelona los.", "options": ["para", "por"], "answer": 0, "why": { "de": "Reiseziel → para.", "es": "Destino → para." } },
+            { "prompt": "Te llamo ___ la tarde.", "de": "Ich rufe dich am Nachmittag an.", "options": ["para", "por"], "answer": 1, "why": { "de": "Tageszeit → por la tarde.", "es": "Parte del día → por." } },
+            { "prompt": "¿Este regalo es ___ mí? ¡Qué bonito!", "de": "Ist dieses Geschenk für mich? Wie schön!", "options": ["por", "para"], "answer": 1, "why": { "de": "Für wen? → para.", "es": "¿Para quién? → para." } }
+          ]
+        }
+      ],
+      "vocab": [
+        { "es": "por la mañana", "de": "morgens, vormittags", "hint": "Zeit", "example": { "es": "Por la mañana tomo café.", "de": "Morgens trinke ich Kaffee." } },
+        { "es": "por fin", "de": "endlich", "hint": "Ausdruck", "example": { "es": "¡Por fin es viernes!", "de": "Endlich ist Freitag!" } },
+        { "es": "por eso", "de": "deshalb", "hint": "Verbinder", "example": { "es": "Estaba cansado, por eso me fui pronto.", "de": "Ich war müde, deshalb bin ich früh gegangen." } },
+        { "es": "por ejemplo", "de": "zum Beispiel", "hint": "Ausdruck", "example": { "es": "Me gustan las frutas, por ejemplo, las fresas.", "de": "Ich mag Obst, zum Beispiel Erdbeeren." } },
+        { "es": "por supuesto", "de": "selbstverständlich", "hint": "Ausdruck", "example": { "es": "¿Me ayudas? — Por supuesto.", "de": "Hilfst du mir? — Selbstverständlich." } },
+        { "es": "por favor", "de": "bitte", "hint": "Höflichkeit", "example": { "es": "Un café, por favor.", "de": "Einen Kaffee, bitte." } },
+        { "es": "por cierto", "de": "übrigens", "hint": "Ausdruck", "example": { "es": "Por cierto, ¿has visto a Luis?", "de": "Übrigens, hast du Luis gesehen?" } },
+        { "es": "por lo menos", "de": "mindestens, wenigstens", "hint": "Ausdruck", "example": { "es": "Duermo por lo menos siete horas.", "de": "Ich schlafe mindestens sieben Stunden." } },
+        { "es": "para siempre", "de": "für immer", "hint": "Zeit", "example": { "es": "Quiero vivir aquí para siempre.", "de": "Ich will für immer hier leben." } },
+        { "es": "para nada", "de": "überhaupt nicht", "hint": "Ausdruck", "example": { "es": "¿Te molesta? — No, para nada.", "de": "Stört es dich? — Nein, überhaupt nicht." } },
+        { "es": "¿para qué?", "de": "wozu?", "hint": "Frage", "example": { "es": "¿Para qué necesitas el coche?", "de": "Wozu brauchst du das Auto?" } },
+        { "es": "¿por qué?", "de": "warum?", "hint": "Frage", "example": { "es": "¿Por qué estudias español?", "de": "Warum lernst du Spanisch?" } }
+      ],
+      "phrases": [
+        { "es": "Gracias por todo.", "de": "Danke für alles." },
+        { "es": "Siento llegar tarde.", "de": "Entschuldige, dass ich zu spät komme." },
+        { "es": "¿Para qué sirve esto?", "de": "Wozu dient das?" },
+        { "es": "Para mí, un café con leche.", "de": "Für mich einen Milchkaffee." }
+      ]
+    }
+  ]
+}
