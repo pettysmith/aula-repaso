@@ -240,12 +240,24 @@ export function Settings() {
 let snap = saveState()
 const sub = (fn: () => void) => onSaveState(() => { snap = saveState(); fn() })
 
-/** Immer sichtbare Leiste unten: zeigt, ob gespeichert ist, und speichert auf Knopfdruck sofort */
+/** Leiste unten: erscheint nur, solange etwas gespeichert wird (oder kurz als Bestätigung), dann verschwindet sie */
 function SaveBar() {
   const t = useT()
   const { mode } = useLang()
-  const { state, at } = useSyncExternalStore(sub, () => snap)
+  const cur = useSyncExternalStore(sub, () => snap)
+  const { state, at } = cur
   const [busy, setBusy] = useState(false)
+  const [first] = useState(cur)
+  const [shown, setShown] = useState(false)
+  const open = busy || state === 'pending' || state === 'saving' || state === 'error'
+  useEffect(() => {
+    if (cur === first) return
+    setShown(true)
+    if (open) return
+    const id = setTimeout(() => setShown(false), 2000)
+    return () => clearTimeout(id)
+  }, [cur, first, open])
+  if (!open && !shown) return null
   const local = state === 'local' || cloudState() === 'off'
   const time = at ? new Date(at).toLocaleTimeString(mode === 'es' ? 'es-ES' : 'de-DE', { hour: '2-digit', minute: '2-digit' }) : null
   const label = busy || state === 'saving' ? t('Wird gespeichert …', 'Guardando…')
@@ -255,16 +267,19 @@ function SaveBar() {
     : time ? t(`Gespeichert · ${time} Uhr`, `Guardado · ${time}`)
     : t('Alles gespeichert', 'Todo guardado')
   const Icon = busy || state === 'saving' ? Loader2 : state === 'error' ? CloudOff : state === 'pending' ? Save : Check
+  const needsButton = state === 'pending' || state === 'error'
   return (
-    <div className="sticky bottom-[calc(76px+env(safe-area-inset-bottom,0px))] z-20 -mx-1 my-2 lg:bottom-4">
+    <div role="status" className="sticky bottom-[calc(76px+env(safe-area-inset-bottom,0px))] z-20 -mx-1 my-2 lg:bottom-4">
       <div className={cn('grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border bg-surface px-4 py-3 shadow-lg',
         state === 'error' ? 'border-bad' : 'border-line')}>
         <span className={cn('flex min-w-0 items-center gap-2 text-[13px] font-medium', state === 'error' ? 'text-bad' : state === 'pending' || state === 'saving' || busy ? 'text-muted' : 'text-ok')}>
           <Icon size={16} className={cn('shrink-0', (busy || state === 'saving') && 'animate-spin')} /><span className="min-w-0">{label}</span>
         </span>
-        <Button size="sm" onClick={async () => { setBusy(true); await flush(); setBusy(false) }} disabled={busy}>
-          <Save size={15} /> {t('Speichern', 'Guardar')}
-        </Button>
+        {needsButton && (
+          <Button size="sm" onClick={async () => { setBusy(true); await flush(); setBusy(false) }} disabled={busy}>
+            <Save size={15} /> {t('Speichern', 'Guardar')}
+          </Button>
+        )}
       </div>
     </div>
   )

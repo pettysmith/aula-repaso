@@ -107,6 +107,8 @@ h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; letter-spacin
 
 .flip { perspective: 1200px; }
 .flip-inner { transition: transform 420ms cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d; }
+/* iPhone (Safari): gedrehte 3D-Flächen schlucken sonst Taps. Getippt wird immer auf den äußeren Knopf. */
+.flip-inner, .flip-inner * { pointer-events: none; }
 .flip-inner.is-flipped { transform: rotateY(180deg); }
 .flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .flip-back { transform: rotateY(180deg); }
