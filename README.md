@@ -19,6 +19,7 @@ mit der App-URL veröffentlichen (Capabilities weglassen = behalten: db, user, s
 
 `npm run build:pages` baut die installierbare Offline-Version nach `docs/` (eine `index.html`, Manifest, Service Worker, Icons).
 GitHub Pages: Settings → Pages → Source „Deploy from a branch“ → Branch `main`, Ordner `/docs`.
+Offline: Beim ersten Öffnen speichert der Service Worker (`public/sw.js`) die ganze App; danach startet sie ohne Internet (Einstellungen → „Über diese App“ zeigt „Offline bereit“). Bei Änderungen an `sw.js` die Cache-Version (`repaso-vN`) hochzählen.
 Die Webapp speichert alles auf dem Gerät. Die Ergänzung mit Claude beim Import gibt es nur in der claude.ai-Version.
 
 ## Inhaltspakete

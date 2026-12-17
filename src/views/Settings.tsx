@@ -1,4 +1,4 @@
-import { useState, useSyncExternalStore } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import { Check, CloudOff, Loader2, Plus, RotateCcw, Save, X } from 'lucide-react'
 import { flush, onSaveState, saveState, cloudState } from '@/lib/cloud'
 import { backupJson, offerFile, restoreBackup, vocabCsv } from '@/lib/exporter'
@@ -217,6 +217,7 @@ export function Settings() {
       <SaveBar />
 
       <Block title={t('Über diese App', 'Sobre esta app')}>
+        {STANDALONE && <OfflineStatus />}
         <p className="text-sm max-w-[65ch]">{t('Aula Repaso ist eine inoffizielle Lernhilfe für Lernende mit dem Lehrbuch „Aula internacional Plus 2“. Sie steht in keiner Verbindung zum Verlag (Difusión / Klett). „Aula internacional“ ist eine Marke des Verlags. Alle Erklärungen, Beispielsätze, Übungen und Vokabeltexte sind eigene Texte. Aus dem Buch übernommen sind nur die Kapiteltitel und die Reihenfolge der Themen.', 'Aula Repaso es una ayuda no oficial para quienes estudian con «Aula internacional Plus 2». No tiene relación con la editorial (Difusión / Klett). «Aula internacional» es una marca de la editorial. Todas las explicaciones, frases, ejercicios y textos de vocabulario son propios; del libro solo se toman los títulos de las unidades y el orden de los temas.')}</p>
         <p className="text-[13px] text-muted">{t('Die App sammelt keine Daten. Alles, was du einträgst, bleibt bei dir gespeichert. Schriften: Inter und Bricolage Grotesque (SIL Open Font License), direkt in der App enthalten.', 'La app no recoge datos. Todo lo que escribes se queda guardado contigo. Fuentes: Inter y Bricolage Grotesque (SIL Open Font License), incluidas en la app.')}</p>
       </Block>
@@ -266,5 +267,28 @@ function SaveBar() {
         </Button>
       </div>
     </div>
+  )
+}
+
+/** Nur Webapp: zeigt, ob die App auf dem Gerät gespeichert ist und ohne Internet startet */
+function OfflineStatus() {
+  const t = useT()
+  const [ready, setReady] = useState<boolean | null>(null)
+  useEffect(() => {
+    if (!('serviceWorker' in navigator)) { setReady(false); return }
+    let live = true
+    const check = () => navigator.serviceWorker.getRegistration().then((r) => { if (live) setReady(!!r?.active) }).catch(() => live && setReady(false))
+    check()
+    navigator.serviceWorker.ready.then(check)
+    return () => { live = false }
+  }, [])
+  if (ready === null) return null
+  return (
+    <p role="status" className={cn('flex items-center gap-2 rounded-xl px-3 py-2 text-sm', ready ? 'bg-ok-soft text-ok' : 'bg-surface-2 text-muted')}>
+      {ready ? <Check size={16} /> : <CloudOff size={16} />}
+      {ready
+        ? t('Offline bereit: Die App ist auf diesem Gerät gespeichert und startet auch ohne Internet.', 'Lista sin conexión: la app está guardada en este dispositivo y funciona sin internet.')
+        : t('Noch nicht offline bereit. Öffne die App einmal mit Internet.', 'Todavía no funciona sin conexión. Abre la app una vez con internet.')}
+    </p>
   )
 }
