@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, Layers, Settings2, Sparkles } from 'lucide-react'
+import { ArrowRight, BookOpen, Layers, Settings2, Sparkles, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { UNITS, unitCode, unitName } from '@/data/units'
 import { daysUntil, fmtDate, UNIT_STATE_LABEL, useSettings } from '@/lib/settings'
@@ -31,7 +31,7 @@ function findTopic(rule: string): { unit: number; idx: number } | null {
 export function Home({ go }: { go: (v: View) => void }) {
   const t = useT()
   const { mode } = useLang()
-  const { s } = useSettings()
+  const { s, update } = useSettings()
   const days = daysUntil(s.goalDate)
   const focus = UNITS.filter((u) => s.units[u.n] === 'ahora')
   const review = UNITS.filter((u) => s.units[u.n] === 'repasar')
@@ -55,6 +55,13 @@ export function Home({ go }: { go: (v: View) => void }) {
           {days !== null && days > 0 && t(`Noch ${days} Tage bis ${goal}.`, `Faltan ${days} días para ${goal}.`)}
           {days === 0 && t(`Heute ist ${goal}.`, `Hoy es ${goal}.`)}
         </h1>
+        {days !== null && days < 0 && (
+          <div role="status" className="mt-2 flex w-fit max-w-full items-center gap-1 rounded-full bg-surface-2 py-1 pl-3.5 pr-1 text-[13px] text-muted">
+            <span className="min-w-0 break-words">{t(`Abgelaufen: ${goal} am ${fmtDate(s.goalDate, mode)}`, `Pasó: ${goal} el ${fmtDate(s.goalDate, mode)}`)}</span>
+            <button type="button" aria-label={t('Abgelaufenes Ziel entfernen', 'Quitar el objetivo pasado')} onClick={() => update({ goalDate: '', goalLabel: '' })}
+              className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-ink hover:bg-line"><X size={16} /></button>
+          </div>
+        )}
       </section>
 
       {!setUp && (
@@ -90,7 +97,7 @@ export function Home({ go }: { go: (v: View) => void }) {
 
       <section className="lg:col-span-7 rounded-2xl border border-line bg-surface p-5 lg:p-6 flex flex-col gap-3">
         <div className="flex items-baseline justify-between gap-2">
-          <h2 className="text-lg font-semibold">{s.goalDate ? t(`Dein Plan bis ${fmtDate(s.goalDate, mode)}`, `Tu plan hasta el ${fmtDate(s.goalDate, mode)}`) : t('Dein Plan', 'Tu plan')}</h2>
+          <h2 className="text-lg font-semibold">{s.goalDate && (days ?? 0) >= 0 ? t(`Dein Plan bis ${fmtDate(s.goalDate, mode)}`, `Tu plan hasta el ${fmtDate(s.goalDate, mode)}`) : t('Dein Plan', 'Tu plan')}</h2>
           <Button variant="ghost" size="sm" onClick={() => go('ajustes')}>{t('Ändern', 'Cambiar')}</Button>
         </div>
         {plan.length === 0 && <p className="text-[13px] text-muted">{t('Markiere in den Einstellungen oder im Kapitel, was du gerade lernst oder wiederholen willst.', 'Marca en los ajustes o en la unidad lo que estudias o quieres repasar.')}</p>}

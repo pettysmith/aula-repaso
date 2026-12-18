@@ -9,7 +9,7 @@ import { ICONS } from '@/components/Icons'
 import { Button } from '@/components/ui/button'
 import { Segmented } from '@/components/ui/segmented'
 import { UNITS, unitCode, unitName } from '@/data/units'
-import { DEFAULTS, UNIT_STATE_LABEL, useSettings, type UnitState } from '@/lib/settings'
+import { DEFAULTS, UNIT_STATE_LABEL, daysUntil, fmtDate, useSettings, type UnitState } from '@/lib/settings'
 import { useLang, useT } from '@/lib/lang'
 import { cn } from '@/lib/utils'
 
@@ -68,6 +68,13 @@ export function Settings() {
             <input id="set-date" type="date" className={field} value={s.goalDate} onChange={(e) => update({ goalDate: e.target.value })} />
           </label>
         </div>
+        {(daysUntil(s.goalDate) ?? 0) < 0 && (
+          <div role="status" className="flex w-fit max-w-full items-center gap-1 rounded-full bg-surface-2 py-1 pl-3.5 pr-1 text-[13px] text-muted">
+            <span className="min-w-0 break-words">{t(`Abgelaufen: ${s.goalLabel || 'Ziel'} am ${fmtDate(s.goalDate, mode)}`, `Pasó: ${s.goalLabel || 'objetivo'} el ${fmtDate(s.goalDate, mode)}`)}</span>
+            <button type="button" aria-label={t('Abgelaufenes Ziel entfernen', 'Quitar el objetivo pasado')} onClick={() => update({ goalDate: '', goalLabel: '' })}
+              className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-ink hover:bg-line"><X size={16} /></button>
+          </div>
+        )}
         <label className="flex flex-col gap-1.5 text-[13px] font-medium" htmlFor="set-daily">{t('Neue Karten pro Tag', 'Tarjetas nuevas al día')}
           <input id="set-daily" type="text" inputMode="numeric" pattern="[0-9]*" className={cn(field, 'w-28 tnum')} value={daily}
             onChange={(e) => { const v = e.target.value.replace(/\D/g, '').slice(0, 3); setDaily(v); if (v !== '') update({ dailyCards: Math.min(100, Number(v)) }) }}
