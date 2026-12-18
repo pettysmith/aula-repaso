@@ -1,5 +1,5 @@
 import { ArrowLeft, BookMarked, Check, ChevronRight, Layers, MessageSquareText, Volume2 } from 'lucide-react'
-import { UNITS } from '@/data/units'
+import { UNITS, unitCode } from '@/data/units'
 import { getContent } from '@/data/content'
 import { UNIT_STATE_LABEL, useSettings, type UnitState } from '@/lib/settings'
 import { getTopic, topicKey } from '@/lib/progress'
@@ -30,7 +30,7 @@ export function UnitDetail({ n, go }: { n: number; go: (v: View) => void }) {
     <div className="flex flex-col gap-6">
       <div className="pt-2"><Button variant="ghost" size="sm" onClick={() => go('unidades')} className="-ml-2"><ArrowLeft size={16} /> Unidades</Button></div>
       <header className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4">
-        <span className="grid h-16 w-16 place-items-center rounded-2xl bg-cobalt font-display text-3xl font-bold text-on-cobalt tnum">{u.n}</span>
+        <span className="grid h-16 w-16 place-items-center rounded-2xl bg-cobalt font-display text-3xl font-bold text-on-cobalt tnum">{unitCode(u.n)}</span>
         <div className="min-w-0">
           <h1 className="text-[28px] font-bold leading-tight" lang="es">{u.title}</h1>
           <p className="text-muted">{mode === 'es' ? u.themeEs : u.themeDe}</p>

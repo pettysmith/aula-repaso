@@ -1,0 +1,277 @@
+import { ex, q, tbl, v, type UnitContent } from '../types'
+
+// Extra 3 · Verbos irregulares — Bedeutung und Formen aktiv üben (eigene Erklärungen und Sätze)
+const P = ['yo', 'tú', 'él / ella / usted', 'nosotros/-as', 'vosotros/-as', 'ellos / ellas / ustedes']
+const conj = (verbs: string[], forms: string[][]) =>
+  tbl(['Person', ...verbs], ['Persona', ...verbs], P.map((p, i) => [p, ...forms.map((f) => f[i])]))
+
+export const X3: UnitContent = {
+  n: 93,
+  topics: [
+    {
+      id: 'solo-yo',
+      title: { es: 'Irregulares solo en «yo»', de: 'Nur bei „ich“ unregelmäßig' },
+      rule: {
+        es: 'Muchos verbos muy frecuentes solo son irregulares en la primera persona del presente: hago, pongo, salgo, traigo, sé, veo, doy, conozco. Las demás personas son regulares: haces, hace, hacemos…',
+        de: 'Viele sehr häufige Verben sind im Präsens nur bei yo (ich) unregelmäßig, der Rest ist ganz normal: hago (ich mache), pongo (ich lege/stelle), salgo (ich gehe aus), traigo (ich bringe), sé (ich weiß), veo (ich sehe), doy (ich gebe), conozco (ich kenne). Lern einfach die yo-Form auswendig.',
+      },
+      table: conj(['hacer (machen)', 'poner (stellen, legen)', 'salir (ausgehen)', 'conocer (kennen)'], [
+        ['hago', 'haces', 'hace', 'hacemos', 'hacéis', 'hacen'],
+        ['pongo', 'pones', 'pone', 'ponemos', 'ponéis', 'ponen'],
+        ['salgo', 'sales', 'sale', 'salimos', 'salís', 'salen'],
+        ['conozco', 'conoces', 'conoce', 'conocemos', 'conocéis', 'conocen'],
+      ]),
+      examples: [
+        ex('Los viernes salgo con mis amigos.', 'Freitags gehe ich mit meinen Freunden aus.'),
+        ex('No sé dónde está mi móvil.', 'Ich weiß nicht, wo mein Handy ist.'),
+        ex('¿Qué haces? — Hago la cena.', 'Was machst du? — Ich mache das Abendessen.'),
+        ex('Conozco un bar muy bueno cerca de aquí.', 'Ich kenne eine sehr gute Bar hier in der Nähe.'),
+        ex('Siempre traigo algo de comer.', 'Ich bringe immer etwas zu essen mit.'),
+      ],
+      trap: {
+        de: 'saber oder conocer? saber = etwas wissen oder können (Sé nadar = Ich kann schwimmen). conocer = jemanden oder einen Ort kennen (Conozco Madrid).',
+        es: 'Saber: información, habilidades. Conocer: personas y lugares.',
+      },
+      exercises: [
+        q('Yo no ___ la respuesta.', 'Ich weiß die Antwort nicht.', ['sé', 'sabo', 'conozco'], 0, 'saber → yo sé (wissen).', 'Saber → sé.'),
+        q('Los domingos ___ la comida para toda la familia.', 'Sonntags mache ich das Essen für die ganze Familie.', ['hace', 'hago', 'haco'], 1, 'hacer → yo hago.', 'Hacer → hago.'),
+        q('¿___ a mi hermana? — No, no la conozco.', 'Kennst du meine Schwester? — Nein, ich kenne sie nicht.', ['Sabes', 'Conoces', 'Conozcas'], 1, 'eine Person kennen → conocer → tú conoces.', 'Personas → conocer.'),
+        q('¿Dónde ___ las llaves? — Siempre las pongo aquí.', 'Wohin legst du die Schlüssel? — Ich lege sie immer hierhin.', ['pones', 'pongas', 'ponas'], 0, 'du (tú) → pones. Nur yo ist unregelmäßig.', 'Tú → pones.'),
+        q('„salgo“ bedeutet …', '¿Qué significa «salgo»?', ['ich gehe aus / ich gehe raus', 'ich springe', 'ich salze'], 0, 'salir = hinausgehen, ausgehen → salgo.', 'Salir → salgo.'),
+      ],
+    },
+    {
+      id: 'e-ie',
+      title: { es: 'Cambio e → ie', de: 'Stammwechsel e → ie' },
+      rule: {
+        es: 'En estos verbos la e de la raíz se convierte en ie cuando lleva el acento: quiero, piensas, empieza. En nosotros y vosotros no cambia: queremos, pensáis. Tener y venir además tienen yo irregular: tengo, vengo.',
+        de: 'Bei diesen Verben wird das e im Stamm zu ie, wenn die Betonung darauf liegt: quiero (ich will), piensas (du denkst), empieza (es beginnt). Bei nosotros und vosotros bleibt es e: queremos, pensáis. Merkhilfe: Nur wir und ihr bleiben normal. tener und venir haben zusätzlich ein eigenes yo: tengo, vengo.',
+      },
+      table: conj(['querer (wollen, lieben)', 'empezar (anfangen)', 'tener (haben)', 'venir (kommen)'], [
+        ['quiero', 'quieres', 'quiere', 'queremos', 'queréis', 'quieren'],
+        ['empiezo', 'empiezas', 'empieza', 'empezamos', 'empezáis', 'empiezan'],
+        ['tengo', 'tienes', 'tiene', 'tenemos', 'tenéis', 'tienen'],
+        ['vengo', 'vienes', 'viene', 'venimos', 'venís', 'vienen'],
+      ]),
+      examples: [
+        ex('¿Qué quieres tomar?', 'Was möchtest du trinken?'),
+        ex('La película empieza a las nueve.', 'Der Film fängt um neun an.'),
+        ex('Pienso que tienes razón.', 'Ich glaube, du hast recht.'),
+        ex('¿Venís a la fiesta? — Sí, venimos con Ana.', 'Kommt ihr zur Party? — Ja, wir kommen mit Ana.'),
+        ex('Prefiero el té.', 'Ich trinke lieber Tee.'),
+      ],
+      trap: {
+        de: 'Nicht bei wir und ihr wechseln: queremos, nicht „quieremos“. Weitere Verben dieser Art: pensar (denken), preferir (lieber mögen), entender (verstehen), cerrar (schließen), perder (verlieren).',
+        es: 'Nosotros y vosotros no cambian: queremos.',
+      },
+      exercises: [
+        q('Nosotros ___ ir a la playa.', 'Wir wollen an den Strand gehen.', ['quieremos', 'queremos', 'quieren'], 1, 'nosotros: kein Wechsel → queremos.', 'Nosotros → queremos.'),
+        q('El curso ___ el lunes.', 'Der Kurs beginnt am Montag.', ['empeza', 'empieza', 'empiezan'], 1, 'él/ella (el curso) + e → ie → empieza.', 'e → ie: empieza.'),
+        q('Yo ___ dos hermanos.', 'Ich habe zwei Geschwister.', ['tieno', 'tengo', 'tiene'], 1, 'tener → yo tengo.', 'Tener → tengo.'),
+        q('¿De dónde ___ tus padres?', 'Woher kommen deine Eltern gerade?', ['vienen', 'venen', 'vengan'], 0, 'venir, ellos → vienen.', 'Venir → vienen.'),
+        q('„preferir“ bedeutet …', '¿Qué significa «preferir»?', ['lieber mögen, vorziehen', 'vorbereiten', 'fragen'], 0, 'preferir = lieber mögen. Prefiero el mar = Ich mag lieber das Meer.', 'Preferir = lieber mögen.'),
+      ],
+    },
+    {
+      id: 'o-ue',
+      title: { es: 'Cambio o → ue', de: 'Stammwechsel o → ue' },
+      rule: {
+        es: 'Aquí la o de la raíz se convierte en ue: puedo, vuelves, duerme. Otra vez nosotros y vosotros no cambian: podemos, volvéis. Jugar es especial: u → ue (juego). Costar, encontrar, recordar y doler funcionan igual.',
+        de: 'Hier wird das o im Stamm zu ue: puedo (ich kann), vuelves (du kommst zurück), duerme (er/sie schläft). Wieder bleiben wir und ihr unverändert: podemos, volvéis. Sonderfall jugar (spielen): u → ue (juego). Genauso: costar (kosten), encontrar (finden), recordar (sich erinnern), doler (wehtun).',
+      },
+      table: conj(['poder (können)', 'volver (zurückkommen)', 'dormir (schlafen)', 'jugar (spielen)'], [
+        ['puedo', 'puedes', 'puede', 'podemos', 'podéis', 'pueden'],
+        ['vuelvo', 'vuelves', 'vuelve', 'volvemos', 'volvéis', 'vuelven'],
+        ['duermo', 'duermes', 'duerme', 'dormimos', 'dormís', 'duermen'],
+        ['juego', 'juegas', 'juega', 'jugamos', 'jugáis', 'juegan'],
+      ]),
+      examples: [
+        ex('¿Puedes cerrar la puerta, por favor?', 'Kannst du bitte die Tür zumachen?'),
+        ex('Vuelvo a casa a las seis.', 'Ich komme um sechs nach Hause.'),
+        ex('No encuentro mis gafas.', 'Ich finde meine Brille nicht.'),
+        ex('Los niños juegan en el parque.', 'Die Kinder spielen im Park.'),
+        ex('No recuerdo su nombre.', 'Ich erinnere mich nicht an seinen/ihren Namen.'),
+      ],
+      trap: {
+        de: 'Wir/ihr ohne ue: podemos, dormimos. Und costar ist auch o → ue: Cuesta cinco euros (nicht „costa“).',
+        es: 'Podemos, dormimos. Cuesta, no «costa».',
+      },
+      exercises: [
+        q('¿___ venir mañana? (du)', 'Kannst du morgen kommen?', ['Puedos', 'Puedes', 'Puedas'], 1, 'poder, tú → puedes.', 'Poder → puedes.'),
+        q('Nosotros ___ ocho horas cada noche.', 'Wir schlafen jede Nacht acht Stunden.', ['duermemos', 'dormimos', 'duermen'], 1, 'nosotros: kein Wechsel → dormimos.', 'Nosotros → dormimos.'),
+        q('Mi hijo ___ al fútbol los sábados.', 'Mein Sohn spielt samstags Fußball.', ['juga', 'juega', 'jueja'], 1, 'jugar: u → ue → juega.', 'u → ue: juega.'),
+        q('No ___ las llaves.', 'Ich finde die Schlüssel nicht.', ['encontro', 'encuentro', 'encuentra'], 1, 'encontrar: o → ue, yo → encuentro.', 'o → ue: encuentro.'),
+        q('„volver“ bedeutet …', '¿Qué significa «volver»?', ['zurückkommen', 'fliegen', 'wollen'], 0, 'volver = zurückkommen, zurückkehren.', 'Volver = zurückkommen.'),
+      ],
+    },
+    {
+      id: 'e-i',
+      title: { es: 'Cambio e → i y decir', de: 'Stammwechsel e → i (und decir)' },
+      rule: {
+        es: 'Algunos verbos en -ir cambian e → i: pido, repites, sirve. Nosotros y vosotros no cambian: pedimos. Decir tiene además yo irregular: digo, dices, dice… Seguir: sigo, sigues.',
+        de: 'Ein paar -ir-Verben wechseln e → i: pido (ich bestelle/bitte), repites (du wiederholst), sirve (es dient/nützt). Wieder ohne Wechsel bei wir und ihr: pedimos. decir (sagen) hat zusätzlich ein eigenes yo: digo, dices, dice… seguir (weitermachen, folgen): sigo, sigues.',
+      },
+      table: conj(['pedir (bestellen, bitten)', 'repetir (wiederholen)', 'decir (sagen)', 'seguir (weitermachen)'], [
+        ['pido', 'pides', 'pide', 'pedimos', 'pedís', 'piden'],
+        ['repito', 'repites', 'repite', 'repetimos', 'repetís', 'repiten'],
+        ['digo', 'dices', 'dice', 'decimos', 'decís', 'dicen'],
+        ['sigo', 'sigues', 'sigue', 'seguimos', 'seguís', 'siguen'],
+      ]),
+      examples: [
+        ex('Siempre pido lo mismo.', 'Ich bestelle immer dasselbe.'),
+        ex('¿Qué dices? No te oigo.', 'Was sagst du? Ich höre dich nicht.'),
+        ex('El profesor repite la pregunta.', 'Der Lehrer wiederholt die Frage.'),
+        ex('Sigo estudiando español.', 'Ich lerne weiter Spanisch.'),
+      ],
+      trap: {
+        de: 'pedir oder preguntar? pedir = um etwas bitten, bestellen (Pido un café). preguntar = etwas fragen (Pregunto la hora).',
+        es: 'Pedir = solicitar algo. Preguntar = hacer una pregunta.',
+      },
+      exercises: [
+        q('Yo siempre ___ la verdad.', 'Ich sage immer die Wahrheit.', ['dico', 'digo', 'dice'], 1, 'decir → yo digo.', 'Decir → digo.'),
+        q('¿Qué ___ vosotros? — Una paella.', 'Was bestellt ihr? — Eine Paella.', ['pedís', 'pidís', 'piden'], 0, 'vosotros: kein Wechsel → pedís.', 'Vosotros → pedís.'),
+        q('Ella ___ las palabras nuevas en voz alta.', 'Sie wiederholt die neuen Wörter laut.', ['repete', 'repite', 'repiten'], 1, 'repetir: e → i, ella → repite.', 'e → i: repite.'),
+        q('Voy a ___ la cuenta al camarero.', 'Ich bitte den Kellner um die Rechnung.', ['preguntar', 'pedir', 'decir'], 1, 'um etwas bitten → pedir.', 'Solicitar → pedir.'),
+        q('„seguir“ bedeutet …', '¿Qué significa «seguir»?', ['weitermachen, folgen', 'sitzen', 'sicher sein'], 0, 'seguir = weitermachen, folgen. Sigue recto = Geh geradeaus weiter.', 'Seguir = weitermachen.'),
+      ],
+    },
+    {
+      id: 'muy-irregulares',
+      title: { es: 'Los cuatro más importantes: ser, estar, ir, haber', de: 'Die vier wichtigsten: ser, estar, ir, haber' },
+      rule: {
+        es: 'Estos verbos son totalmente irregulares y los usas en casi cada frase. Ser y estar significan «sein», ir es «gehen/fahren» y haber sirve para formar el pretérito perfecto (he comido) y en la forma hay (es gibt).',
+        de: 'Diese vier sind komplett unregelmäßig, und du brauchst sie in fast jedem Satz. ser und estar heißen beide „sein“, ir heißt „gehen/fahren“, haber brauchst du für das Perfekt (he comido = ich habe gegessen) und in der Form hay (es gibt). Diese Tabelle lohnt sich wirklich zum Auswendiglernen.',
+      },
+      table: conj(['ser (sein)', 'estar (sein, sich befinden)', 'ir (gehen, fahren)', 'haber (Hilfsverb: haben)'], [
+        ['soy', 'eres', 'es', 'somos', 'sois', 'son'],
+        ['estoy', 'estás', 'está', 'estamos', 'estáis', 'están'],
+        ['voy', 'vas', 'va', 'vamos', 'vais', 'van'],
+        ['he', 'has', 'ha (hay = es gibt)', 'hemos', 'habéis', 'han'],
+      ]),
+      examples: [
+        ex('Somos de Alemania, pero estamos en Madrid.', 'Wir kommen aus Deutschland, sind aber in Madrid.'),
+        ex('¿Adónde vas? — Voy al supermercado.', 'Wohin gehst du? — Ich gehe zum Supermarkt.'),
+        ex('¿Has estado en Sevilla?', 'Warst du schon mal in Sevilla?'),
+        ex('Vamos a comer algo.', 'Lass uns etwas essen. / Wir gehen etwas essen.'),
+      ],
+      trap: {
+        de: 'ir a + Ort: voy a Madrid, voy al cine (a + el = al). ir a + Infinitiv = werden: Voy a estudiar (Ich werde lernen).',
+        es: 'Ir a + lugar / ir a + infinitivo. A + el = al.',
+      },
+      exercises: [
+        q('Vosotros ___ de Alemania, ¿no?', 'Ihr kommt aus Deutschland, oder?', ['sois', 'estáis', 'son'], 0, 'Herkunft → ser, vosotros → sois.', 'Origen → ser: sois.'),
+        q('Mañana ___ al médico. (ich)', 'Morgen gehe ich zum Arzt.', ['vo', 'voy', 'va'], 1, 'ir → yo voy.', 'Ir → voy.'),
+        q('¿Dónde ___ tus padres ahora?', 'Wo sind deine Eltern jetzt?', ['son', 'están', 'van'], 1, 'Ort → estar, ellos → están.', 'Lugar → están.'),
+        q('Nosotros ___ visto la película.', 'Wir haben den Film gesehen.', ['hemos', 'habemos', 'tenemos'], 0, 'Perfekt mit haber, nosotros → hemos.', 'Haber → hemos.'),
+        q('¿___ a la playa este fin de semana? (ihr)', 'Fahrt ihr dieses Wochenende an den Strand?', ['Vais', 'Vayáis', 'Váis'], 0, 'ir, vosotros → vais (ohne Akzent).', 'Ir → vais.'),
+      ],
+    },
+    {
+      id: 'indefinido-irr',
+      title: { es: 'Indefinido irregular', de: 'Indefinido (Vergangenheit): unregelmäßige Verben' },
+      rule: {
+        es: 'Muchos verbos frecuentes tienen en el indefinido una raíz nueva y terminaciones sin tilde: tuve, estuve, hice, pude, puse, vine, quise, dije. Ser e ir tienen las mismas formas: fui, fuiste, fue… El contexto dice cuál es.',
+        de: 'Im Indefinido (abgeschlossene Vergangenheit: gestern, letztes Jahr) haben viele häufige Verben einen neuen Stamm und Endungen ohne Akzent: tuve (ich hatte), estuve (ich war), hice (ich machte), pude (ich konnte), puse (ich legte), vine (ich kam), quise (ich wollte), dije (ich sagte). ser und ir sind gleich: fui = ich war ODER ich ging. Der Zusammenhang zeigt, was gemeint ist.',
+      },
+      table: conj(['ser / ir', 'tener (haben)', 'hacer (machen)', 'decir (sagen)'], [
+        ['fui', 'fuiste', 'fue', 'fuimos', 'fuisteis', 'fueron'],
+        ['tuve', 'tuviste', 'tuvo', 'tuvimos', 'tuvisteis', 'tuvieron'],
+        ['hice', 'hiciste', 'hizo', 'hicimos', 'hicisteis', 'hicieron'],
+        ['dije', 'dijiste', 'dijo', 'dijimos', 'dijisteis', 'dijeron'],
+      ]),
+      examples: [
+        ex('Ayer fui al cine con Pedro.', 'Gestern war ich mit Pedro im Kino.'),
+        ex('El concierto fue fantástico.', 'Das Konzert war fantastisch.'),
+        ex('El verano pasado estuvimos en Galicia.', 'Letzten Sommer waren wir in Galicien.'),
+        ex('¿Qué hiciste el fin de semana?', 'Was hast du am Wochenende gemacht?'),
+        ex('No pude venir porque tuve mucho trabajo.', 'Ich konnte nicht kommen, weil ich viel Arbeit hatte.'),
+      ],
+      trap: {
+        de: 'Keine Akzente bei diesen Formen: tuve, hizo (nicht „tuvé“, „hizó“). Und hacer → hizo mit z (er/sie machte).',
+        es: 'Sin tilde: tuve, hizo.',
+      },
+      exercises: [
+        q('El año pasado ___ a México. (ich)', 'Letztes Jahr bin ich nach Mexiko gereist.', ['fui', 'fue', 'iba'], 0, 'ir, yo, abgeschlossen → fui.', 'Ir → fui.'),
+        q('¿Qué ___ ayer por la tarde? (du)', 'Was hast du gestern Nachmittag gemacht?', ['haciste', 'hiciste', 'hizo'], 1, 'hacer, tú → hiciste.', 'Hacer → hiciste.'),
+        q('Ana ___ un accidente con la bici.', 'Ana hatte einen Unfall mit dem Fahrrad.', ['tuvo', 'tenió', 'tuve'], 0, 'tener, ella → tuvo.', 'Tener → tuvo.'),
+        q('Ellos me ___ la verdad.', 'Sie haben mir die Wahrheit gesagt.', ['dijieron', 'dijeron', 'decieron'], 1, 'decir, ellos → dijeron (ohne i nach j).', 'Decir → dijeron.'),
+        q('La fiesta ___ muy divertida.', 'Die Party war sehr lustig.', ['fue', 'fui', 'estuvo de'], 0, 'ser, ella (la fiesta) → fue.', 'Ser → fue.'),
+      ],
+    },
+    {
+      id: 'participios',
+      title: { es: 'Participios irregulares', de: 'Unregelmäßige Partizipien (Perfekt)' },
+      rule: {
+        es: 'El participio normal termina en -ado o -ido (hablado, comido). Pero algunos verbos muy usados tienen formas propias: hecho, dicho, visto, escrito, puesto, vuelto, abierto, roto, muerto, descubierto. Los usas con haber: he hecho, has visto.',
+        de: 'Das Partizip endet normalerweise auf -ado oder -ido (hablado, comido). Ein paar sehr häufige Verben haben eigene Formen, die du auswendig lernen musst. Du brauchst sie für das Perfekt mit haber: he hecho (ich habe gemacht), has visto (du hast gesehen).',
+      },
+      table: tbl(['Infinitiv', 'Partizip', 'Deutsch', 'Beispiel'], ['Infinitivo', 'Participio', 'Alemán', 'Ejemplo'], [
+        ['hacer', 'hecho', 'gemacht', 'He hecho los deberes.'],
+        ['decir', 'dicho', 'gesagt', '¿Qué has dicho?'],
+        ['ver', 'visto', 'gesehen', 'Nunca he visto el mar del Norte.'],
+        ['escribir', 'escrito', 'geschrieben', 'Te he escrito un mensaje.'],
+        ['poner', 'puesto', 'gestellt, gelegt', '¿Dónde has puesto mis gafas?'],
+        ['volver', 'vuelto', 'zurückgekommen', 'Todavía no ha vuelto.'],
+        ['abrir', 'abierto', 'geöffnet', 'Han abierto un bar nuevo.'],
+        ['romper', 'roto', 'kaputt gemacht', 'Se me ha roto el móvil.'],
+        ['morir', 'muerto', 'gestorben', 'Ha muerto un actor famoso.'],
+        ['descubrir', 'descubierto', 'entdeckt', 'He descubierto un sitio precioso.'],
+      ]),
+      examples: [
+        ex('¿Has visto mi chaqueta?', 'Hast du meine Jacke gesehen?'),
+        ex('Ya hemos hecho la compra.', 'Wir haben schon eingekauft.'),
+        ex('¿Quién ha abierto la ventana?', 'Wer hat das Fenster aufgemacht?'),
+        ex('Lo siento, no he dicho nada.', 'Tut mir leid, ich habe nichts gesagt.'),
+      ],
+      trap: {
+        de: 'Nie „hacido“, „decido“, „escribido“, „ponido“, „volvido“. Merk dir die zehn Formen als Liste, am besten laut: hecho, dicho, visto, escrito, puesto, vuelto, abierto, roto, muerto, descubierto.',
+        es: 'Nunca «hacido», «escribido», «volvido».',
+      },
+      exercises: [
+        q('¿Has ___ la tarea?', 'Hast du die Aufgabe gemacht?', ['hacido', 'hecho', 'hechado'], 1, 'hacer → hecho.', 'Hacer → hecho.'),
+        q('Todavía no he ___ a Carmen.', 'Ich habe Carmen noch nicht gesehen.', ['vido', 'visto', 'veído'], 1, 'ver → visto.', 'Ver → visto.'),
+        q('¿Quién ha ___ esto?', 'Wer hat das geschrieben?', ['escrito', 'escribido', 'escrivido'], 0, 'escribir → escrito.', 'Escribir → escrito.'),
+        q('Mis padres ya han ___ de vacaciones.', 'Meine Eltern sind schon aus dem Urlaub zurück.', ['volvido', 'vuelto', 'volteado'], 1, 'volver → vuelto.', 'Volver → vuelto.'),
+        q('¿Dónde has ___ el pan?', 'Wohin hast du das Brot gelegt?', ['ponido', 'puesto', 'pongado'], 1, 'poner → puesto.', 'Poner → puesto.'),
+      ],
+    },
+  ],
+  vocab: [
+    v('hacer', 'machen, tun', 'Verb, yo hago · Indef. hice · Part. hecho', '¿Qué haces esta noche?', 'Was machst du heute Abend?'),
+    v('poner', 'stellen, legen, setzen', 'Verb, yo pongo · Indef. puse · Part. puesto', 'Pongo la mesa.', 'Ich decke den Tisch.'),
+    v('salir', 'ausgehen, hinausgehen, abfahren', 'Verb, yo salgo', 'El tren sale a las diez.', 'Der Zug fährt um zehn ab.'),
+    v('traer', 'mitbringen, bringen', 'Verb, yo traigo · Indef. traje', '¿Traes algo de beber?', 'Bringst du etwas zu trinken mit?'),
+    v('saber', 'wissen; können (gelernt)', 'Verb, yo sé · Indef. supe', 'Sé conducir.', 'Ich kann Auto fahren.'),
+    v('conocer', 'kennen, kennenlernen', 'Verb, yo conozco', 'Quiero conocer Barcelona.', 'Ich will Barcelona kennenlernen.'),
+    v('ver', 'sehen', 'Verb, yo veo · Indef. vi · Part. visto', 'Te veo mañana.', 'Wir sehen uns morgen.'),
+    v('querer', 'wollen; lieben', 'Verb, e → ie · Indef. quise', 'Te quiero.', 'Ich liebe dich / Ich hab dich lieb.'),
+    v('pensar', 'denken, glauben; vorhaben', 'Verb, e → ie', 'Pienso viajar en verano.', 'Ich habe vor, im Sommer zu reisen.'),
+    v('empezar', 'anfangen, beginnen', 'Verb, e → ie', 'Empiezo a trabajar a las ocho.', 'Ich fange um acht an zu arbeiten.'),
+    v('preferir', 'lieber mögen, vorziehen', 'Verb, e → ie', 'Prefiero quedarme en casa.', 'Ich bleibe lieber zu Hause.'),
+    v('cerrar', 'schließen, zumachen', 'Verb, e → ie', 'La tienda cierra a las nueve.', 'Der Laden macht um neun zu.'),
+    v('perder', 'verlieren; verpassen', 'Verb, e → ie', 'He perdido el autobús.', 'Ich habe den Bus verpasst.'),
+    v('tener', 'haben', 'Verb, yo tengo, e → ie · Indef. tuve', 'Tengo frío.', 'Mir ist kalt.'),
+    v('venir', 'kommen', 'Verb, yo vengo, e → ie · Indef. vine', '¿Vienes conmigo?', 'Kommst du mit?'),
+    v('poder', 'können, dürfen', 'Verb, o → ue · Indef. pude', '¿Puedo pasar?', 'Darf ich reinkommen?'),
+    v('volver', 'zurückkommen', 'Verb, o → ue · Part. vuelto', 'Vuelvo enseguida.', 'Ich bin gleich zurück.'),
+    v('dormir', 'schlafen', 'Verb, o → ue', 'Duermo mal cuando hace calor.', 'Ich schlafe schlecht, wenn es heiß ist.'),
+    v('encontrar', 'finden', 'Verb, o → ue', 'No encuentro el baño.', 'Ich finde die Toilette nicht.'),
+    v('recordar', 'sich erinnern an', 'Verb, o → ue', '¿Recuerdas su nombre?', 'Erinnerst du dich an seinen/ihren Namen?'),
+    v('jugar', 'spielen', 'Verb, u → ue', 'Juego al tenis los martes.', 'Dienstags spiele ich Tennis.'),
+    v('pedir', 'bestellen, um etwas bitten', 'Verb, e → i', 'Pido la cuenta.', 'Ich bitte um die Rechnung.'),
+    v('repetir', 'wiederholen', 'Verb, e → i', 'Repite, por favor.', 'Wiederhol bitte.'),
+    v('decir', 'sagen', 'Verb, yo digo, e → i · Indef. dije · Part. dicho', '¿Qué dice el cartel?', 'Was steht auf dem Schild?'),
+    v('seguir', 'weitermachen, folgen', 'Verb, e → i, yo sigo', 'Sigue todo recto.', 'Geh geradeaus weiter.'),
+    v('ir', 'gehen, fahren', 'Verb, voy, vas … · Indef. fui', 'Vamos a la playa.', 'Wir fahren an den Strand.'),
+    v('escribir', 'schreiben', 'Verb · Part. escrito', 'Escríbeme cuando llegues.', 'Schreib mir, wenn du ankommst.'),
+    v('abrir', 'öffnen, aufmachen', 'Verb · Part. abierto', '¿A qué hora abre el museo?', 'Wann macht das Museum auf?'),
+    v('romper', 'kaputt machen, zerbrechen', 'Verb · Part. roto', 'Se ha roto el vaso.', 'Das Glas ist zerbrochen.'),
+  ],
+  phrases: [
+    ex('No sé.', 'Ich weiß es nicht.'),
+    ex('¿Qué haces?', 'Was machst du?'),
+    ex('¿Puedo…?', 'Darf ich …? / Kann ich …?'),
+    ex('Vuelvo enseguida.', 'Ich bin gleich zurück.'),
+    ex('¿Qué has dicho?', 'Was hast du gesagt?'),
+  ],
+}

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Camera, ClipboardPaste, Loader2, Plus, Trash2, Wand2, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Segmented } from '@/components/ui/segmented'
-import { UNITS } from '@/data/units'
+import { UNITS, unitName as baseName } from '@/data/units'
 import { useSettings } from '@/lib/settings'
 import { useLang, useT } from '@/lib/lang'
 import { addWords, removeWord, useWords } from '@/lib/words'
@@ -115,7 +115,7 @@ export function Import({ go }: { go: (v: View) => void }) {
 
   const setRow = (i: number, p: Partial<Row>) => setRows((rs) => rs.map((r, k) => (k === i ? { ...r, ...p } : r)))
   const canRun = !!sample && !busy && (source === 'texto' ? text.trim().length > 1 : files.length > 0)
-  const unitName = (n: number) => (n === 0 ? t('Meine Wörter', 'Mis palabras') : `Unidad ${n}`)
+  const unitName = (n: number) => (n === 0 ? t('Meine Wörter', 'Mis palabras') : baseName(n))
 
   return (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
@@ -162,7 +162,7 @@ export function Import({ go }: { go: (v: View) => void }) {
         <label htmlFor="imp-unit" className="flex flex-col gap-1.5 text-[13px] font-medium">{t('Speichern in', 'Guardar en')}
           <select id="imp-unit" value={unit} onChange={(e) => setUnit(Number(e.target.value))} className="h-10 rounded-xl border border-line bg-surface px-3 text-sm">
             <option value={0}>{t('Meine Wörter (ohne Kapitel)', 'Mis palabras (sin unidad)')}</option>
-            {UNITS.map((u) => <option key={u.n} value={u.n}>Unidad {u.n} · {u.title}</option>)}
+            {UNITS.map((u) => <option key={u.n} value={u.n}>{unitName(u.n)} · {u.title}</option>)}
           </select>
         </label>
 

@@ -1,6 +1,6 @@
 // Export für andere Apps (CSV, z. B. Anki oder Quizlet) und Datensicherung (JSON)
 import { CONTENT } from '@/data/content'
-import { UNITS } from '@/data/units'
+import { UNITS, unitName } from '@/data/units'
 import { allWords, restoreWords, type MyWord } from '@/lib/words'
 import { exportProgress, restoreProgress } from '@/lib/progress'
 import type { Settings } from '@/lib/settings'
@@ -15,7 +15,7 @@ const cell = (x: string) => `"${(x ?? '').replace(/"/g, '""')}"`
 export function vocabCsv(scope: 'all' | 'mine'): { csv: string; count: number } {
   const rows: string[][] = []
   if (scope === 'all') {
-    for (const u of UNITS) for (const w of CONTENT[u.n]?.vocab ?? []) rows.push([w.es, w.de, w.hint ?? '', w.example.es, w.example.de, `Unidad_${u.n}`])
+    for (const u of UNITS) for (const w of CONTENT[u.n]?.vocab ?? []) rows.push([w.es, w.de, w.hint ?? '', w.example.es, w.example.de, unitName(u.n).replace(' ', '_')])
   }
   for (const w of allWords()) rows.push([w.es, w.de, w.hint ?? '', w.example?.es ?? '', w.example?.de ?? '', w.unit ? `Unidad_${w.unit} Meine_Woerter` : 'Meine_Woerter'])
   const head = '#separator:Comma\n#html:false\n#tags column:6\n#columns:Spanisch,Deutsch,Hinweis,Beispiel,Beispiel Deutsch,Tags\n'

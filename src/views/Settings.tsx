@@ -8,7 +8,7 @@ import { Download, Upload } from 'lucide-react'
 import { ICONS } from '@/components/Icons'
 import { Button } from '@/components/ui/button'
 import { Segmented } from '@/components/ui/segmented'
-import { UNITS } from '@/data/units'
+import { UNITS, unitCode, unitName } from '@/data/units'
 import { DEFAULTS, UNIT_STATE_LABEL, useSettings, type UnitState } from '@/lib/settings'
 import { useLang, useT } from '@/lib/lang'
 import { cn } from '@/lib/utils'
@@ -79,8 +79,8 @@ export function Settings() {
         <ul className="flex flex-col divide-y divide-line rounded-2xl border border-line bg-surface">
           {UNITS.map((u) => (
             <li key={u.n} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-3 py-2.5 sm:px-4">
-              <span className="min-w-0 break-words text-sm font-medium"><span className="tnum text-cobalt">{u.n}</span> · <span lang="es">{u.title}</span></span>
-              <select aria-label={`Stand Unidad ${u.n}`} value={s.units[u.n] ?? 'pendiente'} onChange={(e) => update({ units: { ...s.units, [u.n]: e.target.value as UnitState } })}
+              <span className="min-w-0 break-words text-sm font-medium"><span className="tnum text-cobalt">{unitCode(u.n)}</span> · <span lang="es">{u.title}</span></span>
+              <select aria-label={`Stand ${unitName(u.n)}`} value={s.units[u.n] ?? 'pendiente'} onChange={(e) => update({ units: { ...s.units, [u.n]: e.target.value as UnitState } })}
                 className="h-9 w-[8.5rem] shrink-0 rounded-lg border border-line bg-surface px-2 text-sm sm:w-auto">
                 {(Object.keys(UNIT_STATE_LABEL) as UnitState[]).map((k) => <option key={k} value={k}>{UNIT_STATE_LABEL[k][mode]}</option>)}
               </select>

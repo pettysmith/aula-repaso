@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { AlertTriangle, ArrowLeft, ArrowRight, Check, RotateCcw, Volume2, X } from 'lucide-react'
 import { getContent } from '@/data/content'
-import { UNITS } from '@/data/units'
+import { UNITS, unitName } from '@/data/units'
 import { Spanish } from '@/components/Spanish'
 import { Button } from '@/components/ui/button'
 import { FormTable } from '@/components/ui/table'
@@ -10,6 +10,15 @@ import { useLang, useT } from '@/lib/lang'
 import { getTopic, setTopic, topicKey } from '@/lib/progress'
 import { cn, speak } from '@/lib/utils'
 import type { View } from '@/App'
+
+/** Feste, aber gemischte Reihenfolge der Antworten (immer gleich für dieselbe Übung), damit die richtige nicht immer vorne steht */
+function order(seed: string, n: number) {
+  let h = 2166136261
+  for (let i = 0; i < seed.length; i++) h = Math.imul(h ^ seed.charCodeAt(i), 16777619)
+  const idx = Array.from({ length: n }, (_, i) => i)
+  for (let i = n - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 15), 2246822519) >>> 0; const k = h % (i + 1); [idx[i], idx[k]] = [idx[k], idx[i]] }
+  return idx
+}
 
 export function Lesson({ unit, topic, go }: { unit: number; topic: number; go: (v: View) => void }) {
   const t = useT()
@@ -31,9 +40,9 @@ export function Lesson({ unit, topic, go }: { unit: number; topic: number; go: (
 
   return (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
-      <div className="lg:col-span-12 pt-2 -mb-3"><Button variant="ghost" size="sm" onClick={() => go(`unidad-${unit}`)} className="-ml-2"><ArrowLeft size={16} /> Unidad {unit}</Button></div>
+      <div className="lg:col-span-12 pt-2 -mb-3"><Button variant="ghost" size="sm" onClick={() => go(`unidad-${unit}`)} className="-ml-2"><ArrowLeft size={16} /> {unitName(unit)}</Button></div>
       <header className="lg:col-span-12 flex flex-col gap-1">
-        <span className="eyebrow">Unidad {unit} · <span lang="es">{meta.title}</span> · {t('Thema', 'Tema')} {topic + 1} / {content.topics.length}{tp.level && ` · ${tp.level}`}</span>
+        <span className="eyebrow">{unitName(unit)} · <span lang="es">{meta.title}</span> · {t('Thema', 'Tema')} {topic + 1} / {content.topics.length}{tp.level && ` · ${tp.level}`}</span>
         <div className="flex items-center gap-2 py-1" aria-label="Themen">
           {content.topics.map((x, i) => (
             <button key={x.id} type="button" onClick={() => go(`leccion-${unit}-${i}`)} aria-label={x.title.es}
@@ -98,7 +107,7 @@ export function Lesson({ unit, topic, go }: { unit: number; topic: number; go: (
                   {mode === 'de' && <div className="text-[13px] text-muted">{exr.de}</div>}
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  {exr.options.map((o, j) => (
+                  {order(exr.prompt, exr.options.length).map((j) => exr.options[j]).map((o) => { const j = exr.options.indexOf(o); return (
                     <button key={o} type="button" disabled={a !== null} lang="es" onClick={() => answer(i, j)}
                       className={cn('h-9 rounded-lg border px-3 text-sm font-medium transition-colors',
                         a === null && 'border-line hover:bg-surface-2',
@@ -107,7 +116,7 @@ export function Lesson({ unit, topic, go }: { unit: number; topic: number; go: (
                         a !== null && j !== exr.answer && a !== j && 'border-line opacity-50')}>
                       {o}
                     </button>
-                  ))}
+                  ) })}
                 </div>
                 {a !== null && (
                   <p className={cn('flex items-center gap-2 text-[13px]', ok ? 'text-ok' : 'text-bad')}>

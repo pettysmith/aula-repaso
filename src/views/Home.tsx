@@ -1,6 +1,6 @@
 import { ArrowRight, BookOpen, Layers, Settings2, Sparkles } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { UNITS } from '@/data/units'
+import { UNITS, unitCode, unitName } from '@/data/units'
 import { daysUntil, fmtDate, UNIT_STATE_LABEL, useSettings } from '@/lib/settings'
 import { useLang, useT } from '@/lib/lang'
 import { cn } from '@/lib/utils'
@@ -35,7 +35,7 @@ export function Home({ go }: { go: (v: View) => void }) {
   const days = daysUntil(s.goalDate)
   const focus = UNITS.filter((u) => s.units[u.n] === 'ahora')
   const review = UNITS.filter((u) => s.units[u.n] === 'repasar')
-  const next = focus[0] ?? review[0] ?? UNITS.find((u) => s.units[u.n] === 'pendiente') ?? UNITS[0]
+  const next = focus[0] ?? review[0] ?? UNITS.find((u) => !u.extra && s.units[u.n] === 'pendiente') ?? UNITS[0]
   const plan = [...focus, ...review]
   const today = new Date().toLocaleDateString(mode === 'es' ? 'es-ES' : 'de-DE', { weekday: 'long', day: 'numeric', month: 'long' })
   const hello = s.name ? `Hola, ${s.name}.` : 'Hola.'
@@ -68,7 +68,7 @@ export function Home({ go }: { go: (v: View) => void }) {
       )}
 
       <section className="lg:col-span-7 rounded-2xl bg-cobalt p-5 text-on-cobalt lg:p-6 flex flex-col gap-4">
-        <div className="flex items-center gap-2 text-[13px] font-medium opacity-90"><BookOpen size={16} /> {t('Weiter mit', 'Seguir con')} Unidad {next.n}</div>
+        <div className="flex items-center gap-2 text-[13px] font-medium opacity-90"><BookOpen size={16} /> {t('Weiter mit', 'Seguir con')} {unitName(next.n)}</div>
         <div>
           <h2 className="text-2xl font-bold" lang="es">{next.title}</h2>
           <p className="opacity-90">{mode === 'es' ? next.themeEs : next.themeDe}</p>
@@ -100,7 +100,7 @@ export function Home({ go }: { go: (v: View) => void }) {
             return (
               <li key={u.n}>
                 <button type="button" onClick={() => go(`unidad-${u.n}` as View)} className="grid w-full grid-cols-[auto_minmax(0,1fr)] items-center gap-3 rounded-xl p-1 text-left hover:bg-surface-2">
-                  <span className="grid h-9 w-9 place-items-center rounded-lg bg-surface-2 font-display font-bold tnum">{u.n}</span>
+                  <span className="grid h-9 w-9 place-items-center rounded-lg bg-surface-2 font-display font-bold tnum">{unitCode(u.n)}</span>
                   <span className="flex min-w-0 flex-col gap-1.5">
                     <span className="flex items-center justify-between gap-2">
                       <span className="min-w-0 truncate text-sm font-medium" lang="es">{u.title}</span>

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { fsrs, generatorParameters, Rating, type Grade } from 'ts-fsrs'
 import { ArrowLeft, PartyPopper, Volume2 } from 'lucide-react'
 import { CONTENT } from '@/data/content'
-import { UNITS } from '@/data/units'
+import { UNITS, isExtra, unitName } from '@/data/units'
 import type { VocabCard } from '@/data/types'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
@@ -45,9 +45,10 @@ export function dueItems(units: number[], newLimit: number): Item[] {
 
 export function deckUnits(units: Record<number, string>): number[] {
   const avail = Object.keys(CONTENT).map(Number)
+  const book = avail.filter((n) => !isExtra(n))
   const active = avail.filter((n) => units[n] === 'ahora' || units[n] === 'repasar')
   const mine = allWords().some((w) => w.unit === 0) ? [0] : []
-  return [...(active.length ? active : avail), ...mine]
+  return [...(active.length ? active : book), ...mine]
 }
 
 export function Cards({ unit, go }: { unit?: number; go: (v: View) => void }) {
@@ -82,11 +83,11 @@ export function Cards({ unit, go }: { unit?: number; go: (v: View) => void }) {
 
   return (
     <div className="mx-auto flex w-full max-w-[560px] flex-col gap-5">
-      {unit !== undefined && <div className="pt-2 -mb-3"><Button variant="ghost" size="sm" onClick={() => go(unit === 0 ? 'importar' : `unidad-${unit}`)} className="-ml-2"><ArrowLeft size={16} /> {unit === 0 ? t('Meine Wörter', 'Mis palabras') : `Unidad ${unit}`}</Button></div>}
+      {unit !== undefined && <div className="pt-2 -mb-3"><Button variant="ghost" size="sm" onClick={() => go(unit === 0 ? 'importar' : `unidad-${unit}`)} className="-ml-2"><ArrowLeft size={16} /> {unit === 0 ? t('Meine Wörter', 'Mis palabras') : unitName(unit)}</Button></div>}
       <header className="flex flex-col gap-3 pt-2">
         <div className="flex items-end justify-between gap-3">
           <div className="min-w-0">
-            <span className="eyebrow">{unit ? `Unidad ${unit} · ${t('Lernkarten', 'Tarjetas')}` : t('Lernkarten', 'Tarjetas')}</span>
+            <span className="eyebrow">{unit ? `${unitName(unit)} · ${t('Lernkarten', 'Tarjetas')}` : t('Lernkarten', 'Tarjetas')}</span>
             <h1 className="text-[28px] font-bold leading-tight" lang={unit ? 'es' : undefined}>{title}</h1>
           </div>
           <div className="flex shrink-0 rounded-xl bg-surface-2 p-1 text-[12px]">
@@ -111,7 +112,7 @@ export function Cards({ unit, go }: { unit?: number; go: (v: View) => void }) {
               <div className="flip-face absolute inset-0 flex flex-col justify-between rounded-3xl border border-line bg-surface p-6 shadow-sm">
                 <div className="flex items-center justify-between">
                   <span className="eyebrow">{front === 'de' ? 'Deutsch' : 'Español'}</span>
-                  {unit === undefined && <span className="text-[12px] text-muted">{current.unit === 0 ? t('Meine Wörter', 'Mis palabras') : `Unidad ${current.unit}`}</span>}
+                  {unit === undefined && <span className="text-[12px] text-muted">{current.unit === 0 ? t('Meine Wörter', 'Mis palabras') : unitName(current.unit)}</span>}
                 </div>
                 <div className="font-display text-[32px] font-bold leading-tight" lang={front}>{front === 'de' ? current.de : current.es}</div>
                 <span className="text-[13px] text-muted">{t('Tippen zum Umdrehen', 'Toca para girar')}</span>
